@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Brownombre store admin preview dashboard.">
+  <title>Admin Preview — Brownombre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="login-view" id="login-view">
+    <a class="back-store" href="index.html">← Back to storefront</a>
+    <section class="login-card">
+      <a class="brand" href="index.html"><span class="brand-seal">B</span><span>BROWNOMBRE</span></a>
+      <p class="eyebrow">STORE ADMINISTRATION · SAMPLE</p>
+      <h1>Good to see<br><em>you again.</em></h1>
+      <p class="login-description">Sign in to your sample shop dashboard and manage incoming orders.</p>
+      <form class="login-form" id="login-form">
+        <label>Email address<input name="email" type="email" autocomplete="username" required value="admin@brownombre.com"></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter demo password"></label>
+        <p class="login-error" role="alert"></p>
+        <button class="login-submit" type="submit">Sign in to dashboard <span>→</span></button>
+      </form>
+      <div class="demo-hint"><strong>Sample access</strong><span>admin@brownombre.com</span><span>atelier2026</span></div>
+      <p class="prototype-note">Prototype only: this demo sign-in is not secure authentication. Orders and changes are stored in this browser.</p>
+    </section>
+  </main>
+
+  <main class="dashboard-view" id="dashboard-view" hidden>
+    <aside class="sidebar">
+      <a class="brand sidebar-brand" href="index.html"><span class="brand-seal">B</span><span>BROWNOMBRE</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <button class="side-link is-active" data-view="overview"><span>◫</span>Overview</button>
+        <button class="side-link" data-view="orders"><span>▤</span>Orders <b class="nav-orders">0</b></button>
+        <button class="side-link" data-view="products"><span>◇</span>Products</button>
+        <button class="side-link" data-view="customers"><span>♧</span>Customers</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile-mini"><span class="avatar">B</span><span><strong>Brownombre</strong><small>Shop admin</small></span><i>•••</i></div>
+        <button class="sign-out" type="button">Sign out <span>↗</span></button>
+      </div>
+    </aside>
+
+    <section class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong class="current-view-label">Overview</strong></div>
+        <div class="topbar-actions"><a class="view-store" href="index.html" target="_blank" rel="noreferrer">View storefront ↗</a><button class="avatar top-avatar" type="button" aria-label="Brownombre admin account">B</button></div>
+      </header>
+
+      <div class="dashboard-content">
+        <div class="welcome-row">
+          <div><p class="eyebrow">SATURDAY, 28 NOVEMBER 2026</p><h1>Good evening, Brownombre <span>✳</span></h1><p class="welcome-copy">Here’s what’s happening with your shop today.</p></div>
+          <button class="date-button" type="button"><span>Last 7 days</span><b>⌄</b></button>
+        </div>
+
+        <section class="metric-grid" aria-label="Shop performance">
+          <article class="metric-card"><div class="metric-title">Total sales <span>↗</span></div><strong class="metric-sales">AED 8,420</strong><p><b>+12.8%</b> <span>vs. last week</span></p><div class="sparkline spark-one"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-title">Orders <span>↗</span></div><strong class="metric-orders">24</strong><p><b>+8.2%</b> <span>vs. last week</span></p><div class="sparkline spark-two"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-title">Average order value <span>↗</span></div><strong class="metric-average">AED 350</strong><p><b>+4.1%</b> <span>vs. last week</span></p><div class="sparkline spark-three"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="metric-card"><div class="metric-title">To fulfil <span>↗</span></div><strong class="metric-fulfil">06</strong><p class="pending-caption">Orders awaiting your care</p><div class="fulfil-bar"><i></i></div></article>
+        </section>
+
+        <section class="dashboard-panels">
+          <article class="panel sales-panel">
+            <header class="panel-header"><div><p class="eyebrow">YOUR SHOP AT A GLANCE</p><h2>Sales over time</h2></div><button class="subtle-select" type="button">This week <span>⌄</span></button></header>
+            <div class="chart-summary"><strong>AED 8,420</strong><span><b>↑ 12.8%</b> this week</span></div>
+            <div class="chart" role="img" aria-label="Sales chart showing an upward trend through the week">
+              <div class="chart-y"><span>2.0k</span><span>1.5k</span><span>1.0k</span><span>0.5k</span><span>0</span></div>
+              <div class="chart-area"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 700 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="salesFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#89957f" stop-opacity=".3"/><stop offset="1" stop-color="#89957f" stop-opacity="0"/></linearGradient></defs><path class="area-path" d="M0 152 C45 145 48 110 95 125 S150 145 195 94 S258 105 290 86 S337 107 390 74 S450 98 488 59 S555 76 584 44 S650 59 700 20 L700 190 L0 190 Z"/><path class="line-path" d="M0 152 C45 145 48 110 95 125 S150 145 195 94 S258 105 290 86 S337 107 390 74 S450 98 488 59 S555 76 584 44 S650 59 700 20"/></svg><div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+            </div>
+          </article>
+          <article class="panel fulfil-panel">
+            <header class="panel-header"><div><p class="eyebrow">ORDER STATUS</p><h2>Fulfilment</h2></div><button class="dots-button" type="button" aria-label="Fulfilment options">···</button></header>
+            <div class="donut-wrap"><div class="donut"><div><strong class="donut-total">24</strong><span>Total orders</span></div></div></div>
+            <div class="status-legend"><p><i class="legend-new"></i>New <strong class="legend-new-count">06</strong></p><p><i class="legend-progress"></i>In progress <strong class="legend-progress-count">08</strong></p><p><i class="legend-done"></i>Complete <strong class="legend-done-count">10</strong></p></div>
+          </article>
+        </section>
+
+        <section class="panel orders-panel" id="orders-section">
+          <header class="panel-header orders-panel-header"><div><p class="eyebrow">THE LATEST FROM YOUR SHOP</p><h2>Recent orders <span class="recent-order-count"></span></h2></div><div class="order-tools"><label class="search-orders"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search orders…" aria-label="Search orders"></label><select class="status-filter" aria-label="Filter orders by status"><option value="all">All orders</option><option value="New">New</option><option value="In progress">In progress</option><option value="Complete">Complete</option></select><button class="view-all" type="button">View all <span>→</span></button></div></header>
+          <div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>ITEMS</th><th>PERSONALISATION</th><th>TOTAL</th><th>STATUS</th><th></th></tr></thead><tbody class="order-table"></tbody></table></div>
+          <p class="empty-orders" hidden>No orders match your search.</p>
+        </section>
+
+        <footer class="dashboard-footer"><span>Brownombre Admin · Preview</span><span>Sample dashboard — orders stored locally in this browser</span><a href="index.html">Back to shop ↗</a></footer>
+      </div>
+    </section>
+    <div class="admin-toast" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

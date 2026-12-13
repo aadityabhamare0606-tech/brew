@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#EFE5DC">
+  <meta name="description" content="Made-to-order wooden album boxes, gift boxes and personalised keepsakes by Brownombre.">
+  <title>Brownombre — Made to be kept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EFE5DC;
+      --paper: #FAF5EE;
+      --ink: #1D372E;
+      --ink-2: #344C40;
+      --ink-3: #6D766D;
+      --line: rgba(29, 55, 46, .14);
+      --ghost: #E4D5C9;
+      --orange: #C29480;
+      --orange-2: #D9B8A5;
+      --teal: #18372E;
+      --panel: #18372E;
+      --panel-2: #1D372E;
+      --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: "DM Sans", "Avenir Next", Avenir, Arial, sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+      --ease: cubic-bezier(.2, .7, .1, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+    .mono { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .hero {
+      --bg: #142E27;
+      position: relative;
+      min-height: 760px;
+      height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--paper);
+      background: radial-gradient(ellipse at 67% 43%,#29473B 0%,#18372E 55%,#142E27 100%);
+    }
+    .hero::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        linear-gradient(90deg,rgba(20,46,39,.98) 0%,rgba(20,46,39,.94) 34%,rgba(20,46,39,.78) 44%,transparent 73%),
+        linear-gradient(0deg,var(--bg) 0%,rgba(20,46,39,.82) 10%,transparent 55%);
+    }
+    .hero::after {
+      position: absolute;
+      z-index: 0;
+      right: -14%;
+      bottom: -42%;
+      width: 76vw;
+      height: 76vw;
+      border: 1px solid rgba(250,245,238,.055);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3.5vw rgba(250,245,238,.018), 0 0 0 9vw rgba(250,245,238,.012);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-nav {
+      position: absolute;
+      z-index: 8;
+      top: 26px;
+      right: 4.4vw;
+      left: 4.4vw;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      width: fit-content;
+      color: var(--paper);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .17em;
+    }
+    .brand-mark { width: 38px; height: 38px; flex: 0 0 auto; }
+    .brand-name { display: grid; gap: 3px; }
+    .brand-name small { color: rgba(250,245,238,.56); font: 7px var(--mono); letter-spacing: .13em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px,2.4vw,36px); }
+    .nav-links a, .nav-actions a { transition: opacity .25s ease; }
+    .nav-links a:hover, .nav-actions a:hover { opacity: .62; }
+    .nav-links a { color: rgba(250,245,238,.72); font: 9px var(--mono); letter-spacing: .14em; }
+    .nav-actions { display: flex; justify-self: end; align-items: center; gap: 22px; }
+    .sign-in { font-size: 11px; font-weight: 600; }
+    .hero .sign-in { color: rgba(250,245,238,.78); }
+    .pill-dark, .pill-orange, .pill-replay {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 700;
+      transition: transform .3s var(--ease), background .3s ease;
+    }
+    .pill-dark { padding: 0 21px; color: var(--paper); background: var(--ink); }
+    .hero .pill-dark { color: var(--ink); background: var(--paper); }
+    .pill-dark:hover, .pill-orange:hover, .pill-replay:hover { transform: translateY(-2px); }
+    .ghost-word {
+      position: absolute;
+      z-index: 1;
+      top: 11vh;
+      left: 50%;
+      width: 100%;
+      color: rgba(217,184,165,.11);
+      font: 400 clamp(76px,13vw,200px)/.72 var(--serif);
+      letter-spacing: -.06em;
+      text-align: center;
+      white-space: nowrap;
+      mix-blend-mode: normal;
+      mask-image: linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.35) 62%,transparent 86%);
+      transform: translateX(-50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    .ghost-word i { font-weight: 400; }
+    .box-stage {
+      position: absolute;
+      z-index: 2;
+      top: 51%;
+      left: 59.5%;
+      width: min(460px, 39vw);
+      height: 390px;
+      perspective: 1200px;
+      transform: translate(-50%,-50%);
+    }
+    .box-aura {
+      position: absolute;
+      top: 58%;
+      left: 50%;
+      width: 86%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle,rgba(217,184,165,.36),rgba(194,148,128,.13) 36%,transparent 70%);
+      filter: blur(35px);
+      opacity: 0;
+      transform: translate(-50%,-50%) scale(.7);
+      transition: opacity 1.4s ease, transform 2s var(--ease);
+    }
+    .hero.is-playing .box-aura, .hero.is-revealed .box-aura { opacity: .8; transform: translate(-50%,-50%) scale(1); }
+    .box-model {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 360px;
+      height: 360px;
+      transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.88);
+      transform-style: preserve-3d;
+      opacity: 0;
+    }
+    .hero.is-playing .box-model { animation: box-arrive 1.15s var(--ease) .08s forwards; }
+    .box-shadow {
+      position: absolute;
+      top: 73%;
+      left: 50%;
+      width: 108%;
+      height: 25%;
+      border-radius: 50%;
+      background: rgba(16,32,31,.27);
+      filter: blur(22px);
+      transform: translate(-50%,-50%) rotateX(67deg) translateZ(-85px);
+    }
+    .box-body {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      width: 360px;
+      height: 184px;
+      transform: translate(-50%,-50%);
+      transform-style: preserve-3d;
+    }
+    .wood-face {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgba(238,207,166,.32);
+      background:
+        repeating-linear-gradient(2deg,rgba(32,18,10,.12) 0 1px,rgba(255,222,180,.07) 1px 2px,transparent 2px 8px),
+        linear-gradient(110deg,#4b2d1d,#8c5a35 14%,#75482b 52%,#93603a 86%,#482b1b);
+      box-shadow: inset 0 1px rgba(255,227,190,.18), inset 0 -12px 18px rgba(22,16,12,.2);
+      backface-visibility: hidden;
+    }
+    .box-front, .box-back { width: 360px; height: 184px; }
+    .box-front { display: grid; place-items: center; transform: translateZ(92px); }
+    .box-front::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 116px;
+      height: 32px;
+      border: 1px solid rgba(43,29,14,.62);
+      background: rgba(47,29,18,.12);
+      content: "";
+      transform: translate(-50%,-50%);
+    }
+    .box-front::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 20%;
+      background: linear-gradient(0deg,rgba(24,14,9,.35),transparent);
+      content: "";
+    }
+    .box-brand { z-index: 1; color: rgba(38,25,17,.86); font: 600 8px var(--mono); letter-spacing: .18em; }
+    .box-latch {
+      position: absolute;
+      z-index: 2;
+      bottom: -1px;
+      left: 50%;
+      width: 17px;
+      height: 25px;
+      border: 1px solid rgba(43,29,14,.85);
+      border-radius: 2px 2px 5px 5px;
+      background: linear-gradient(90deg,#6e532d,#d7b86f 35%,#f0d998 52%,#96733c);
+      box-shadow: 0 2px 5px rgba(0,0,0,.34);
+      transform: translateX(-50%) translateZ(2px);
+    }
+    .box-back { transform: rotateY(180deg) translateZ(92px); }
+    .box-side { width: 184px; height: 184px; }
+    .box-left { left: 88px; background-color: #543821; transform: rotateY(-90deg) translateZ(180px); }
+    .box-right { left: 88px; background-color: #50311f; filter: brightness(.83); transform: rotateY(90deg) translateZ(180px); }
+    .box-top, .box-bottom { width: 360px; height: 184px; }
+    .box-top {
+      background:
+        repeating-linear-gradient(0deg,rgba(35,20,12,.12) 0 1px,rgba(242,211,172,.055) 1px 3px,transparent 3px 9px),
+        linear-gradient(135deg,#60402c,#765037 48%,#4b3021);
+      box-shadow: inset 0 0 0 10px rgba(117,76,45,.8), inset 0 1px rgba(255,224,184,.2);
+      transform: rotateX(90deg) translateZ(92px);
+    }
+    .box-bottom { background: #422b1d; transform: rotateX(-90deg) translateZ(92px); }
+    .box-well {
+      position: absolute;
+      top: 17px;
+      left: 16px;
+      width: 328px;
+      height: 150px;
+      border: 10px solid #6c472d;
+      background:
+        radial-gradient(ellipse at 50% 34%,rgba(191,142,91,.18),transparent 68%),
+        repeating-linear-gradient(0deg,rgba(255,233,203,.035) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#4b3022,#261a13);
+      box-shadow: inset 0 3px 12px rgba(0,0,0,.42);
+      transform: rotateX(90deg) translateZ(89px);
+    }
+    .lid-hinge {
+      position: absolute;
+      z-index: 7;
+      top: 0;
+      left: 0;
+      width: 360px;
+      height: 184px;
+      transform: translateZ(-90px) rotateX(90deg);
+      transform-origin: 50% 0%;
+      transform-style: preserve-3d;
+    }
+    .box-lid {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(238,207,166,.36);
+      background:
+        repeating-linear-gradient(2deg,rgba(35,20,12,.12) 0 1px,rgba(245,211,169,.06) 1px 2px,transparent 2px 8px),
+        linear-gradient(90deg,#765032,#b27c4c 48%,#56351f);
+      box-shadow: inset 0 1px rgba(255,229,190,.24),0 10px 24px rgba(0,0,0,.2);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+    .box-lid::after {
+      position: absolute;
+      inset: 12px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(187,143,91,.42);
+      background:
+        repeating-linear-gradient(0deg,rgba(255,233,203,.045) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#dfc7b4,#c9a98e);
+      color: rgba(67,43,29,.7);
+      content: "B  /  O";
+      font: 9px var(--mono);
+      letter-spacing: .3em;
+      transform: rotateX(180deg) translateZ(1px);
+      backface-visibility: hidden;
+    }
+    .hero.is-playing .lid-hinge { animation: lid-open 2.2s var(--ease) .2s forwards; }
+    .hinge-detail {
+      position: absolute;
+      z-index: 8;
+      top: -4px;
+      left: 54px;
+      width: 252px;
+      height: 9px;
+      border-radius: 99px;
+      background: linear-gradient(90deg,#63482c,#e0c47e 28%,#a27d43 50%,#e0c47e 74%,#604529);
+      transform: translateZ(-88px);
+    }
+    .memory-flight {
+      position: absolute;
+      z-index: 9;
+      top: 90px;
+      left: 50%;
+      width: 180px;
+      height: 190px;
+      transform-style: preserve-3d;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .flight-card {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      width: 118px;
+      height: 152px;
+      padding: 6px;
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 4px;
+      background: #f0e9dd;
+      box-shadow: 0 18px 34px rgba(16,32,31,.25);
+      opacity: 0;
+      transform: translate3d(-50%,45px,45px) rotateX(76deg) rotateZ(-8deg);
+      transform-style: preserve-3d;
+      transition: transform 1.2s var(--ease), opacity .8s ease;
+    }
+    .flight-card img { width: 100%; height: 100%; object-fit: cover; }
+    .flight-card::after {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      left: 6px;
+      height: 25px;
+      background: linear-gradient(0deg,rgba(16,32,31,.64),transparent);
+      content: "";
+    }
+    .flight-card-one { margin-left: -35px; }
+    .flight-card-two { margin-left: 24px; }
+    .hero.is-playing .flight-card-one { animation: card-rise 1.6s var(--ease) 1.25s forwards; }
+    .hero.is-playing .flight-card-two { animation: card-rise 1.7s var(--ease) 1.72s forwards; }
+    .hero.is-revealed .box-model { opacity: 1; transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.88); }
+    .hero.is-revealed .lid-hinge { transform: translateZ(-90px) rotateX(170deg); }
+    .hero.is-revealed .flight-card { opacity: 1; }
+    .hero.is-revealed .flight-card-one { transform: translate3d(-50%,-62px,130px) rotateX(8deg) rotateZ(-8deg); }
+    .hero.is-revealed .flight-card-two { transform: translate3d(-50%,-86px,145px) rotateX(5deg) rotateZ(7deg); }
+    @keyframes box-arrive {
+      0% { opacity: 0; transform: translate(-50%,-39%) rotateX(-8deg) rotateY(-13deg) scale(.72); }
+      100% { opacity: 1; transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.88); }
+    }
+    @keyframes lid-open {
+      0% { transform: translateZ(-90px) rotateX(90deg); }
+      72% { transform: translateZ(-90px) rotateX(174deg); }
+      86% { transform: translateZ(-90px) rotateX(166deg); }
+      100% { transform: translateZ(-90px) rotateX(170deg); }
+    }
+    @keyframes card-rise {
+      0% { opacity: 0; transform: translate3d(-50%,45px,45px) rotateX(76deg) rotateZ(-8deg); }
+      68% { opacity: 1; transform: translate3d(-50%,-78px,115px) rotateX(8deg) rotateZ(-8deg); }
+      84% { transform: translate3d(-50%,-54px,123px) rotateX(4deg) rotateZ(-8deg); }
+      100% { opacity: 1; transform: translate3d(-50%,-62px,130px) rotateX(8deg) rotateZ(-8deg); }
+    }
+    .hero-copy {
+      position: absolute;
+      z-index: 5;
+      top: 50%;
+      left: 7.3vw;
+      width: min(470px, 36vw);
+      transform: translateY(calc(-50% + 76px));
+    }
+    .hero-copy { color: var(--paper); }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 17px; color: rgba(250,245,238,.72); font: 10px var(--mono); letter-spacing: .14em; }
+    .eyebrow::before { width: 28px; height: 1px; background: var(--orange-2); content: ""; }
+    .hero h1 { margin: 0; font: 400 clamp(44px,5vw,76px)/.95 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .hero h1 em { color: var(--orange-2); font-weight: 400; }
+    .lede { max-width: 410px; margin: 20px 0 25px; color: rgba(250,245,238,.72); font-size: 15px; line-height: 1.65; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; }
+    .pill-orange { min-height: 52px; padding: 0 8px 0 22px; color: #1D372E; background: linear-gradient(110deg,var(--orange),var(--orange-2)); box-shadow: 0 10px 25px rgba(92,56,41,.16); }
+    .arrow-disc { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(29,55,46,.26); border-radius: 50%; font-size: 17px; }
+    .text-link { padding-bottom: 5px; border-bottom: 1px solid rgba(250,245,238,.54); color: var(--paper); font-size: 11px; font-weight: 600; }
+    .feature-cluster {
+      position: absolute;
+      z-index: 6;
+      top: 48%;
+      right: 4.2vw;
+      width: min(400px, 31vw);
+      transform: translateY(-35%);
+    }
+    .trust-row { display: flex; align-items: center; gap: 13px; margin: 0 0 17px 3px; color: rgba(250,245,238,.78); font-size: 10px; }
+    .avatars { display: flex; padding-left: 3px; }
+    .avatar {
+      display: grid;
+      width: 29px;
+      height: 29px;
+      margin-left: -5px;
+      place-items: center;
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+      background:
+        repeating-linear-gradient(3deg,rgba(65,39,23,.22) 0 1px,transparent 1px 3px),
+        linear-gradient(145deg,#c29480,#6b452f);
+    }
+    .avatar:nth-child(2) { background: repeating-linear-gradient(0deg,rgba(65,39,23,.17) 0 1px,transparent 1px 4px),linear-gradient(145deg,#e4c7a6,#a7764e); }
+    .avatar:nth-child(3) { background: repeating-linear-gradient(2deg,rgba(65,39,23,.18) 0 1px,transparent 1px 3px),linear-gradient(145deg,#c7a27a,#694730); }
+    .avatar:nth-child(4) { background: repeating-linear-gradient(0deg,rgba(65,39,23,.18) 0 1px,transparent 1px 4px),linear-gradient(145deg,#d8b8a0,#805a44); }
+    .feature-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; align-items: start; }
+    .feature-card {
+      min-width: 0;
+      padding: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(227,232,222,.08);
+      border-radius: 21px;
+      color: var(--paper);
+      background: linear-gradient(145deg,rgba(31,53,49,.97),rgba(15,29,28,.98));
+      box-shadow: 0 22px 45px rgba(16,32,31,.2);
+    }
+    .feature-card:nth-child(2) { margin-top: 18px; }
+    .card-label { display: flex; justify-content: space-between; margin: 1px 2px 10px; color: rgba(227,232,222,.66); font: 9px var(--mono); letter-spacing: .12em; }
+    .thumb-wrap { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 12px; background: radial-gradient(circle at 30% 23%,rgba(243,161,94,.78),transparent 38%),linear-gradient(135deg,#0e7c86,#172a28 58%,#e8732a); }
+    .thumb-canvas { display: block; width: 100%; height: 100%; opacity: 0; object-fit: cover; transition: opacity .8s ease; }
+    .thumb-canvas.is-drawn { opacity: 1; }
+    .thumb-caption { position: absolute; right: 11px; bottom: 11px; left: 11px; color: white; font: 10px var(--mono); letter-spacing: .08em; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+    .feature-stat { margin: 13px 2px 2px; font: 400 clamp(22px,2.2vw,31px)/1 var(--serif); }
+    .dots { display: flex; gap: 5px; margin: 12px 2px 1px; }
+    .dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(227,232,222,.32); }
+    .dots i:first-child { background: var(--orange); }
+    .bottom-strip {
+      position: absolute;
+      z-index: 8;
+      right: 4.4vw;
+      bottom: 23px;
+      left: 4.4vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      color: rgba(250,245,238,.78);
+    }
+    .signature { display: flex; align-items: baseline; gap: 12px; }
+    .signature em { font: italic 17px var(--serif); }
+    .location { justify-self: center; color: rgba(250,245,238,.56); font: 9px var(--mono); letter-spacing: .14em; }
+    .pill-replay {
+      justify-self: end;
+      min-height: 34px;
+      padding: 0 14px;
+      border: 1px solid rgba(250,245,238,.22);
+      color: var(--paper);
+      background: rgba(250,245,238,.08);
+      backdrop-filter: blur(12px);
+    }
+    .replay-symbol { font-size: 13px; }
+    .rv {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(18px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease);
+      transition-delay: calc(var(--d, 0) * 90ms);
+    }
+    .hero.is-revealed .rv { opacity: 1; filter: blur(0); transform: translateY(0); }
+    .hero.is-playing .hero-nav .rv, .hero.is-playing .hero-copy .rv, .hero.is-playing .feature-cluster .rv, .hero.is-playing .bottom-strip .rv { pointer-events: none; }
+
+    .journey {
+      position: relative;
+      isolation: isolate;
+      color: var(--paper);
+      background: #101F19;
+    }
+    .journey-stage {
+      --scroll-turn: 0deg;
+      position: sticky;
+      z-index: 0;
+      top: 0;
+      height: 100svh;
+      min-height: 680px;
+      margin-bottom: -100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 68% 47%,rgba(194,148,128,.14),transparent 40%),
+        radial-gradient(ellipse at 60% 90%,rgba(38,70,55,.75),transparent 56%),
+        linear-gradient(135deg,#14251e,#0c1713 70%);
+      pointer-events: none;
+    }
+    .journey-stage::before, .journey-stage::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+    .journey-stage::before {
+      background:
+        linear-gradient(90deg,rgba(12,23,19,.96) 0%,rgba(12,23,19,.86) 34%,rgba(12,23,19,.18) 68%,rgba(12,23,19,.45) 100%),
+        linear-gradient(0deg,rgba(12,23,19,.88),transparent 28%,transparent 72%,rgba(12,23,19,.48));
+    }
+    .journey-stage::after {
+      opacity: .28;
+      background-image: repeating-linear-gradient(118deg,transparent 0 42px,rgba(240,219,196,.035) 43px,transparent 44px 90px);
+      mask-image: linear-gradient(90deg,transparent 10%,#000 100%);
+    }
+    .journey-mark {
+      position: absolute;
+      top: 7vh;
+      left: 8vw;
+      color: rgba(250,245,238,.46);
+      font: 9px var(--mono);
+      letter-spacing: .2em;
+    }
+    .journey-side-title {
+      position: absolute;
+      top: 50%;
+      right: 3vw;
+      color: rgba(250,245,238,.38);
+      font: 400 clamp(36px,5vw,68px)/.85 var(--serif);
+      writing-mode: vertical-rl;
+      transform: translateY(-50%);
+    }
+    .journey-frame {
+      position: absolute;
+      top: 48%;
+      left: 65%;
+      width: min(500px,39vw);
+      height: min(64svh,620px);
+      overflow: hidden;
+      border: 1px solid rgba(250,245,238,.24);
+      border-radius: 4px;
+      background: #38281d;
+      box-shadow: 0 40px 110px rgba(0,0,0,.4),0 0 80px rgba(194,148,128,.08);
+      transform: translate(-50%,-50%) perspective(1200px) rotateY(calc(-12deg + var(--scroll-turn))) rotateX(4deg);
+      transform-origin: center;
+      transition: transform 1.1s var(--ease), width .9s var(--ease), height .9s var(--ease);
+      will-change: transform;
+    }
+    .journey-frame::after {
+      position: absolute;
+      inset: 0;
+      border: 10px solid rgba(250,245,238,.08);
+      content: "";
+      pointer-events: none;
+    }
+    .journey-frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .55s ease, transform 1.1s var(--ease); }
+    .journey-frame.is-changing img { opacity: .18; transform: scale(1.035); }
+    .journey-frame figcaption {
+      position: absolute;
+      right: 22px;
+      bottom: 20px;
+      left: 22px;
+      color: white;
+      font: 9px var(--mono);
+      letter-spacing: .18em;
+      text-shadow: 0 2px 14px rgba(0,0,0,.7);
+    }
+    .journey-detail {
+      position: absolute;
+      z-index: 1;
+      top: 60%;
+      left: 48%;
+      width: clamp(112px,14vw,200px);
+      aspect-ratio: 1;
+      padding: 7px;
+      border: 1px solid rgba(250,245,238,.26);
+      background: #f3ece1;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      transform: translate(-50%,-50%) rotate(-8deg) translateZ(80px);
+      transition: transform .9s var(--ease);
+    }
+    .journey-detail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .journey-meta {
+      position: absolute;
+      right: 9vw;
+      bottom: 8vh;
+      left: 8vw;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgba(250,245,238,.56);
+      font: 9px var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .journey-counter { color: var(--orange-2); }
+    .journey-progress { width: min(250px,28vw); height: 1px; background: rgba(250,245,238,.22); }
+    .journey-progress i { display: block; width: 100%; height: 100%; background: var(--orange-2); transform: scaleX(.25); transform-origin: left; transition: transform .7s var(--ease); }
+    .journey-nav {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      right: 8vw;
+      display: grid;
+      gap: 12px;
+      pointer-events: auto;
+      transform: translateY(-50%);
+    }
+    .journey-nav a {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(250,245,238,.18);
+      border-radius: 50%;
+      color: rgba(250,245,238,.54);
+      font: 8px var(--mono);
+      transition: color .25s ease,background .25s ease,border-color .25s ease;
+    }
+    .journey-nav a[aria-current="step"] { border-color: var(--orange-2); color: var(--ink); background: var(--orange-2); }
+    .journey-steps { position: relative; z-index: 2; }
+    .journey-step {
+      display: flex;
+      min-height: 100svh;
+      align-items: center;
+      padding: 9vh 8vw;
+    }
+    .journey-copy {
+      width: min(460px,40vw);
+      opacity: .58;
+      transform: translateY(18px);
+      transition: opacity .8s var(--ease),transform .8s var(--ease);
+    }
+    .journey-step.is-active .journey-copy { opacity: 1; transform: translateY(0); }
+    .journey-kicker { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: rgba(250,245,238,.58); font: 9px var(--mono); letter-spacing: .18em; }
+    .journey-kicker b { color: var(--orange-2); font-weight: 400; }
+    .journey-copy h2 { margin: 0; color: var(--paper); font: 400 clamp(48px,6.5vw,92px)/.9 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .journey-copy p { max-width: 370px; margin: 24px 0 0; color: rgba(250,245,238,.68); font-size: 14px; line-height: 1.8; }
+    .journey-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding-bottom: 7px; border-bottom: 1px solid rgba(250,245,238,.42); color: var(--paper); font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .journey-link span { color: var(--orange-2); font-size: 16px; }
+    .journey-step:nth-child(even) .journey-copy { margin-left: 4vw; }
+    .journey-step:last-child .journey-copy h2 em { color: var(--orange-2); font-weight: 400; }
+
+    .field-notes {
+      position: relative;
+      padding: 130px max(5vw, calc((100vw - 1380px)/2)) 120px;
+      overflow: hidden;
+      background: linear-gradient(180deg,var(--bg) 0,rgba(227,232,222,.52) 220px,var(--paper) 300px);
+    }
+    .field-notes::before { position: absolute; top: 0; right: 5vw; left: 5vw; border-top: 1px solid var(--line); content: ""; }
+    .notes-heading { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 9vw; margin-bottom: 54px; }
+    .notes-kicker { margin: 0 0 17px; color: var(--ink-3); font: 10px var(--mono); letter-spacing: .15em; }
+    .notes-kicker b { color: var(--orange); font-weight: 500; }
+    .notes-heading h2 { max-width: 780px; margin: 0; font: 400 clamp(40px,5.2vw,78px)/.94 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+    .notes-heading > p { max-width: 430px; margin: 0 0 5px; color: var(--ink-3); font-size: 16px; line-height: 1.7; }
+    .bento-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: repeat(2,minmax(245px,auto)); gap: 16px; }
+    .note-card {
+      position: relative;
+      min-width: 0;
+      padding: clamp(22px,3vw,36px);
+      overflow: hidden;
+      border: 1px solid rgba(16,32,31,.1);
+      border-radius: 22px;
+      background: rgba(255,255,255,.45);
+    }
+    .note-card.dark { grid-row: span 2; border-color: rgba(227,232,222,.1); color: var(--paper); background: var(--panel); }
+    .note-card.wide { grid-column: span 2; }
+    .note-index { margin: 0 0 31px; color: var(--ink-3); font: 9px var(--mono); letter-spacing: .15em; }
+    .dark .note-index { color: rgba(227,232,222,.52); }
+    .note-card h3 { max-width: 400px; margin: 0 0 13px; font: 400 clamp(25px,2.6vw,36px)/1 var(--serif); }
+    .note-card p:not(.note-index) { max-width: 410px; margin: 0; color: var(--ink-3); font-size: 12px; line-height: 1.75; }
+    .dark p:not(.note-index) { color: rgba(227,232,222,.68); }
+    .grain-arc { position: absolute; right: 5%; bottom: 3%; left: 5%; width: 90%; height: 40%; overflow: visible; }
+    .grain-arc path { fill: none; stroke: var(--orange-2); stroke-width: 1.4; stroke-dasharray: 500; stroke-dashoffset: 500; transition: stroke-dashoffset 1.8s var(--ease) .15s; }
+    .grain-arc circle { fill: var(--orange); }
+    .dark.is-in .grain-arc path { stroke-dashoffset: 0; }
+    .arc-label { position: absolute; right: 12%; bottom: 9%; left: 12%; display: flex; justify-content: space-between; color: rgba(250,245,238,.52); font: 8px var(--mono); letter-spacing: .14em; }
+    .swatches { display: flex; gap: 8px; margin-top: 25px; }
+    .swatches i { width: 35px; height: 35px; border: 1px solid rgba(29,55,46,.12); border-radius: 50%; background: linear-gradient(135deg,#593a27,#bd8d62); }
+    .swatches i:nth-child(2) { background: linear-gradient(135deg,#c29463,#eddbbd); }
+    .swatches i:nth-child(3) { background: linear-gradient(135deg,#8b5a3b,#d5ac84); }
+    .engrave-mark { position: absolute; right: 8%; bottom: 9%; width: 100px; height: 54px; }
+    .engrave-mark path, .engrave-mark rect { fill: none; stroke: var(--orange); stroke-width: 1.4; }
+    .keepsake-graphic { position: absolute; right: 5%; bottom: 4%; width: 38%; height: 82%; opacity: .8; }
+    .keepsake-graphic circle { fill: none; stroke: rgba(217,184,165,.55); stroke-width: 1; }
+    .keepsake-graphic circle:last-child { fill: var(--orange); stroke: none; }
+    .keepsake-graphic path { fill: none; stroke: var(--orange-2); stroke-width: 1.2; stroke-dasharray: 300; stroke-dashoffset: 300; transition: stroke-dashoffset 1.5s var(--ease) .2s; }
+    .wide.is-in .keepsake-graphic path { stroke-dashoffset: 0; }
+    .stats-band {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      margin-top: 16px;
+      padding: 35px 20px;
+      border: 1px solid rgba(227,232,222,.08);
+      border-radius: 22px;
+      color: var(--paper);
+      background: var(--panel-2);
+      box-shadow: 0 24px 54px rgba(16,32,31,.13);
+    }
+    .stat { min-height: 118px; padding: 7px 24px; border-right: 1px solid rgba(250,245,238,.12); }
+    .stat:last-child { border-right: 0; }
+    .stat-label { margin: 0 0 18px; color: rgba(250,245,238,.5); font: 9px var(--mono); letter-spacing: .16em; }
+    .stat-value { display: flex; align-items: center; gap: 9px; margin: 0; font: 400 clamp(27px,3vw,40px)/1 var(--serif); }
+    .stat-value em { color: var(--orange-2); font-weight: 400; }
+    .ruler { width: 82%; height: 5px; margin-top: 20px; overflow: hidden; border-radius: 9px; background: rgba(250,245,238,.14); }
+    .ruler i { display: block; width: 80%; height: 100%; border-radius: inherit; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) .2s; }
+    .stats-band.is-in .ruler i { transform: scaleX(1); }
+    .weight-dots { display: flex; align-items: center; gap: 11px; }
+    .weight-dots i:first-child { width: 14px; height: 14px; border-radius: 50%; background: var(--orange-2); }
+    .weight-dots i:last-child { width: 14px; height: 14px; border: 1px dashed rgba(250,245,238,.55); border-radius: 50%; }
+    .colour-bar { width: 82%; height: 6px; margin-top: 20px; border-radius: 9px; background: linear-gradient(90deg,#80543c,#c29480,#e4c7a6); background-size: 180% 100%; }
+    .stats-band.is-in .colour-bar { animation: colour-shift 2.2s ease-in-out infinite alternate; }
+    @keyframes colour-shift { to { background-position: 100% 0; } }
+    .craft-curve { display: block; width: 120px; height: 28px; margin-top: 12px; }
+    .craft-curve path { fill: none; stroke: var(--orange-2); stroke-width: 1.5; stroke-dasharray: 140; stroke-dashoffset: 140; transition: stroke-dashoffset 1.5s var(--ease) .25s; }
+    .stats-band.is-in .craft-curve path { stroke-dashoffset: 0; }
+    .closing {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-top: 76px;
+      padding: clamp(32px,5.5vw,76px);
+      border: 1px solid rgba(250,245,238,.1);
+      border-radius: 24px;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 86% 20%,rgba(194,148,128,.2),transparent 38%),
+        linear-gradient(125deg,#18372E,#10251d);
+      box-shadow: 0 28px 70px rgba(29,55,46,.14);
+    }
+    .closing p { max-width: 720px; margin: 0; color: var(--paper); font: 400 clamp(34px,4.7vw,68px)/.96 var(--serif); letter-spacing: -.025em; }
+    .closing .pill-orange { flex: 0 0 auto; }
+    .brand-footer {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr auto;
+      align-items: center;
+      gap: 32px;
+      padding: 38px max(5vw,calc((100vw - 1380px)/2));
+      color: var(--paper);
+      background: #101F19;
+    }
+    .footer-wordmark { display: grid; width: fit-content; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .19em; }
+    .footer-wordmark span { color: rgba(250,245,238,.52); font: 8px var(--mono); letter-spacing: .13em; }
+    .brand-footer p { margin: 0; color: rgba(250,245,238,.66); font: 400 20px/1.2 var(--serif); }
+    .footer-links { display: flex; gap: 22px; color: rgba(250,245,238,.76); font-size: 10px; }
+    .brand-footer small { grid-column: 1/-1; padding-top: 19px; border-top: 1px solid rgba(250,245,238,.12); color: rgba(250,245,238,.42); font: 8px var(--mono); letter-spacing: .1em; }
+    .reveal { opacity: 0; filter: blur(5px); transform: translateY(28px); transition: opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease); transition-delay: calc(var(--delay,0) * 90ms); }
+    .reveal.is-in { opacity: 1; filter: blur(0); transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @media (max-width: 1100px) {
+      .hero { min-height: 720px; }
+      .hero-nav { grid-template-columns: 1fr auto; }
+      .nav-links { display: none; }
+      .feature-cluster { right: 3vw; width: 34vw; }
+      .hero-copy { left: 5vw; width: 38vw; }
+      .box-stage { left: 58%; width: 42vw; }
+      .feature-card { padding: 9px; border-radius: 18px; }
+      .feature-stat { font-size: 25px; }
+      .journey-frame { left: 62%; width: min(480px,44vw); }
+      .journey-detail { left: 46%; }
+      .journey-nav { right: 5vw; }
+    }
+    @media (max-width: 900px) {
+      .hero {
+        display: flex;
+        height: auto;
+        min-height: 100svh;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 46svh 16px 76px;
+      }
+      .hero::before { background: linear-gradient(0deg,var(--bg) 0%,rgba(20,46,39,.96) 35%,transparent 72%); }
+      .hero::after { right: -50%; bottom: 34%; width: 130vw; height: 130vw; }
+      .hero-nav { top: 17px; right: 16px; left: 16px; }
+      .brand { font-size: 10px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .nav-actions { gap: 0; }
+      .sign-in { display: none; }
+      .nav-actions .pill-dark { min-height: 36px; padding: 0 15px; font-size: 9px; }
+      .ghost-word { top: 15svh; font-size: 19vw; letter-spacing: -.06em; }
+      .box-stage { top: 25svh; left: 50%; width: min(420px,96vw); height: 300px; }
+      .box-model { transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.73); }
+      .hero.is-revealed .box-model { transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.73); }
+      .hero-copy { position: relative; top: auto; left: auto; width: 100%; max-width: 520px; margin: 0 auto; transform: none; }
+      .hero h1 { max-width: 520px; font-size: clamp(45px,10vw,68px); }
+      .lede { max-width: 460px; margin: 15px 0 19px; font-size: 14px; }
+      .hero-actions { gap: 17px; }
+      .feature-cluster { position: relative; top: auto; right: auto; width: 100%; max-width: 480px; margin: 36px auto 0; transform: none; }
+      .trust-row { margin-bottom: 12px; }
+      .feature-grid { gap: 10px; }
+      .feature-card { display: grid; grid-template-columns: 1fr; padding: 10px; }
+      .feature-card:nth-child(2) { margin-top: 12px; }
+      .feature-stat { font-size: clamp(22px,6vw,30px); }
+      .bottom-strip { position: relative; right: auto; bottom: auto; left: auto; width: 100%; grid-template-columns: 1fr auto; gap: 12px; margin: 34px auto -52px; }
+      .location { display: none; }
+      .journey-stage { min-height: 620px; }
+      .journey-mark { top: 7vh; left: 6vw; font-size: 8px; }
+      .journey-side-title { right: 4vw; font-size: 36px; }
+      .journey-frame { top: 34%; left: 53%; width: min(74vw,390px); height: 42svh; min-height: 250px; transform: translate(-50%,-50%) perspective(1000px) rotateY(calc(-8deg + var(--scroll-turn))) rotateX(3deg); }
+      .journey-detail { top: 45%; left: 25%; width: clamp(96px,25vw,142px); }
+      .journey-meta { right: 8vw; bottom: 5vh; left: 6vw; font-size: 8px; }
+      .journey-progress { width: 21vw; }
+      .journey-nav { top: auto; right: 6vw; bottom: 11vh; display: flex; gap: 7px; transform: none; }
+      .journey-nav a { width: 26px; height: 26px; }
+      .journey-step { min-height: 100svh; align-items: end; padding: 48svh 7vw 15svh; }
+      .journey-copy, .journey-step:nth-child(even) .journey-copy { width: 100%; max-width: 520px; margin-left: 0; }
+      .journey-copy h2 { max-width: 540px; font-size: clamp(48px,11vw,72px); }
+      .journey-copy p { max-width: 450px; margin-top: 15px; font-size: 13px; }
+      .journey-link { margin-top: 17px; }
+      .field-notes { padding: 90px 16px 80px; }
+      .field-notes::before { right: 16px; left: 16px; }
+      .notes-heading { grid-template-columns: 1fr; gap: 20px; margin-bottom: 32px; }
+      .notes-heading h2 { max-width: 620px; font-size: clamp(42px,8vw,64px); }
+      .notes-heading > p { max-width: 560px; font-size: 14px; }
+      .bento-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 12px; }
+      .note-card, .note-card.dark, .note-card.wide { min-height: 260px; grid-column: auto; grid-row: auto; padding: 25px; }
+      .note-card.dark { min-height: 380px; }
+      .note-card.wide { min-height: 280px; }
+      .stats-band { grid-template-columns: repeat(2,1fr); padding: 19px 10px; }
+      .stat { min-height: 126px; padding: 16px 14px; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid rgba(227,232,222,.12); }
+      .closing { align-items: flex-start; flex-direction: column; padding-top: 58px; }
+      .brand-footer { grid-template-columns: 1fr 1fr; gap: 25px; padding-right: 24px; padding-left: 24px; }
+      .footer-links { grid-column: 1/-1; }
+    }
+    @media (max-width: 420px) {
+      .hero { padding-top: 44svh; }
+      .box-stage { top: 23svh; height: 270px; }
+      .box-model { transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.63); }
+      .hero.is-revealed .box-model { transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.63); }
+      .hero h1 { font-size: clamp(43px,11vw,53px); }
+      .hero-actions { flex-wrap: wrap; }
+      .feature-card { padding: 8px; border-radius: 16px; }
+      .card-label { font-size: 8px; }
+      .feature-stat { margin-top: 10px; }
+      .bottom-strip { margin-top: 28px; }
+      .signature { gap: 8px; }
+      .signature em { font-size: 15px; }
+      .pill-replay { min-height: 32px; padding: 0 11px; font-size: 9px; }
+      .journey-side-title { display: none; }
+      .journey-frame { top: 31%; width: 77vw; height: 38svh; }
+      .journey-step { padding-top: 45svh; padding-bottom: 13svh; }
+      .journey-copy h2 { font-size: clamp(46px,12vw,58px); }
+      .brand-footer { grid-template-columns: 1fr; gap: 20px; }
+      .brand-footer small { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .rv, .reveal { opacity: 1; filter: none; transform: none; }
+      .box-model { opacity: 1; transform: translate(-50%,-45%) rotateX(-14deg) rotateY(-27deg) scale(.88); }
+      .lid-hinge { transform: translateZ(-90px) rotateX(170deg); }
+      .flight-card { opacity: 1; }
+      .flight-card-one { transform: translate3d(-50%,-62px,130px) rotateX(8deg) rotateZ(-8deg); }
+      .flight-card-two { transform: translate3d(-50%,-86px,145px) rotateX(5deg) rotateZ(7deg); }
+      .ruler i { transform: scaleX(1); }
+      .grain-arc path, .keepsake-graphic path, .craft-curve path { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="ghost-word" aria-hidden="true">brown<i>ombre</i></div>
+
+      <nav class="hero-nav" aria-label="Main navigation">
+        <a class="brand rv" style="--d:0" href="#top" aria-label="Brownombre home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#FAF5EE" stroke="#C29480" stroke-width=".8"/>
+            <path d="M13 30V13h8c4 0 6 2 6 5s-2 5-6 5h-8m8 0h2c4 0 6 2 6 5s-2 5-6 5h-10" fill="none" stroke="#18372E" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25"/>
+            <path d="M11 9h18M11 34h18" fill="none" stroke="#C29480" stroke-width=".7"/>
+          </svg>
+          <span class="brand-name"><span>BROWNOMBRE</span><small>WOOD · MEMORY · MADE PERSONAL</small></span>
+        </a>
+        <div class="nav-links rv" style="--d:1">
+          <a href="#collection">BOXES</a>
+          <a href="#story">OUR CRAFT</a>
+          <a href="#personalise">PERSONALISE</a>
+          <a href="https://www.instagram.com/brownombre/" target="_blank" rel="noreferrer">INSTAGRAM</a>
+        </div>
+        <div class="nav-actions rv" style="--d:2">
+          <a class="sign-in" href="https://www.instagram.com/brownombre/" target="_blank" rel="noreferrer">FOLLOW ALONG</a>
+          <a class="pill-dark" href="#collection">EXPLORE PIECES <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+
+      <div class="box-stage" aria-hidden="true">
+        <div class="box-aura"></div>
+        <div class="box-model">
+          <div class="box-shadow"></div>
+          <div class="box-body">
+            <div class="wood-face box-back"></div>
+            <div class="wood-face box-left"></div>
+            <div class="wood-face box-right"></div>
+            <div class="wood-face box-bottom"></div>
+            <div class="box-well"></div>
+            <div class="wood-face box-top"></div>
+            <div class="lid-hinge"><div class="box-lid"></div></div>
+            <div class="hinge-detail"></div>
+            <div class="wood-face box-front">
+              <span class="box-brand">BROWNOMBRE · MADE TO KEEP</span>
+              <span class="box-latch"></span>
+            </div>
+            <div class="memory-flight">
+              <div class="flight-card flight-card-one"><img src="../brownombre-feed-2.png" alt=""></div>
+              <div class="flight-card flight-card-two"><img src="../brownombre-feed-4.png" alt=""></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow rv" style="--d:3">BROWNOMBRE · MADE TO TREASURE</p>
+        <h1 class="rv" id="hero-title" style="--d:4">Some moments deserve a place <em>forever.</em></h1>
+        <p class="lede rv" style="--d:5">Thoughtful wooden presentation boxes for photographers — and keepsakes for the moments worth coming back to.</p>
+        <div class="hero-actions rv" style="--d:6">
+          <a class="pill-orange" href="#collection">Explore the collection <span class="arrow-disc" aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#story">Meet the maker ↗</a>
+        </div>
+      </div>
+
+      <aside class="feature-cluster" id="collection" aria-label="Featured Brownombre pieces">
+        <div class="trust-row rv" style="--d:7">
+          <div class="avatars" aria-hidden="true">
+            <span class="avatar"></span><span class="avatar"></span><span class="avatar"></span><span class="avatar"></span>
+          </div>
+          <span>For photographers and thoughtful gifting.</span>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card rv" style="--d:8">
+            <div class="card-label"><span>ALBUM BOXES</span><span>01</span></div>
+            <div class="thumb-wrap">
+              <canvas class="thumb-canvas" width="640" height="640" data-src="../brownombre-feed-2.png" data-crop="0.555,0.335,0.34" role="img" aria-label="Detail crop from a keepsake product photograph"></canvas>
+              <span class="thumb-caption">A story, carefully kept</span>
+            </div>
+            <p class="feature-stat">Photographs, held close</p>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+          <article class="feature-card rv" style="--d:9">
+            <div class="card-label"><span>MADE PERSONAL</span><span>02</span></div>
+            <div class="thumb-wrap">
+              <canvas class="thumb-canvas" width="640" height="640" data-src="../brownombre-feed-4.png" data-crop="0.43,0.60,0.38" role="img" aria-label="Detail crop from a crafted wooden keepsake photograph"></canvas>
+              <span class="thumb-caption">A name in the grain</span>
+            </div>
+            <p class="feature-stat">Engraved for you</p>
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </article>
+        </div>
+      </aside>
+
+      <div class="bottom-strip">
+        <div class="signature rv" style="--d:10"><span class="mono">BROWNOMBRE</span><em>Made to be kept</em></div>
+        <span class="location rv" style="--d:11">WOOD · MEMORY · MEANING</span>
+        <button class="pill-replay rv" style="--d:12" id="replay" type="button"><span class="replay-symbol" aria-hidden="true">↻</span> REPLAY MOMENT</button>
+      </div>
+        <span class="sr-only" id="intro-status" role="status" aria-live="polite"></span>
+    </section>
+
+    <section class="journey" id="journey" aria-label="The Brownombre keepsake story">
+        <div class="journey-stage" id="journey-stage" data-chapter="01" aria-hidden="true">
+          <span class="journey-mark">BROWNOMBRE / OBJECTS MADE PERSONAL</span>
+          <span class="journey-side-title">Made to be kept</span>
+          <figure class="journey-frame" id="journey-frame">
+            <img id="journey-image" src="../brownombre-feed-2.png" alt="">
+            <figcaption id="journey-caption">ALBUM BOXES · A STORY, CAREFULLY KEPT</figcaption>
+          </figure>
+          <figure class="journey-detail" id="journey-detail">
+            <img id="journey-detail-image" src="../brownombre-feed-4.png" alt="">
+          </figure>
+          <div class="journey-meta">
+            <span class="journey-counter" id="journey-counter">01 / 04</span>
+            <span class="journey-progress" aria-hidden="true"><i id="journey-progress-fill"></i></span>
+            <span>WOOD · MEMORY · MEANING</span>
+          </div>
+          <nav class="journey-nav" aria-label="Story chapters">
+            <a href="#chapter-01" aria-label="Chapter 1: Album boxes" aria-current="step">01</a>
+            <a href="#chapter-02" aria-label="Chapter 2: Personal details">02</a>
+            <a href="#chapter-03" aria-label="Chapter 3: The unwrapping">03</a>
+            <a href="#chapter-04" aria-label="Chapter 4: Made to keep">04</a>
+          </nav>
+        </div>
+        <div class="journey-steps">
+          <article class="journey-step is-active" id="chapter-01" data-chapter="01" data-image="../brownombre-feed-2.png" data-detail="../brownombre-feed-4.png" data-caption="ALBUM BOXES · A STORY, CAREFULLY KEPT">
+            <div class="journey-copy">
+              <p class="journey-kicker"><b>01</b> THE ALBUM BOX</p>
+              <h2>A photograph’s<br>first home.</h2>
+              <p>Thoughtful wooden boxes for the images you make, the people in them and the stories you return to.</p>
+              <a class="journey-link" href="#collection">Explore album keepsakes <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="journey-step" id="chapter-02" data-chapter="02" data-image="../brownombre-feed-4.png" data-detail="../brownombre-feed-3.png" data-caption="PERSONALISED PIECES · YOUR WORDS IN THE GRAIN">
+            <div class="journey-copy">
+              <p class="journey-kicker"><b>02</b> MADE PERSONAL</p>
+              <h2>A name in<br>the grain.</h2>
+              <p>A name, a date or a few meaningful words turn a beautiful object into something unmistakably yours.</p>
+              <a class="journey-link" href="#personalise">Make it personal <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="journey-step" id="chapter-03" data-chapter="03" data-image="../brownombre-feed-10.png" data-detail="../brownombre-feed-1.png" data-caption="GIFT BOXES · THE OPENING IS PART OF IT">
+            <div class="journey-copy">
+              <p class="journey-kicker"><b>03</b> THE UNWRAPPING</p>
+              <h2>The first moment<br>is part of the gift.</h2>
+              <p>Careful presentation makes the opening feel just as considered as the keepsake waiting inside.</p>
+              <a class="journey-link" href="https://www.instagram.com/brownombre/" target="_blank" rel="noreferrer">See the details <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="journey-step" id="chapter-04" data-chapter="04" data-image="../brownombre-feed-3.png" data-detail="../brownombre-feed-5.png" data-caption="BROWNOMBRE · MADE TO BE KEPT">
+            <div class="journey-copy">
+              <p class="journey-kicker"><b>04</b> MADE TO TREASURE</p>
+              <h2>For the stories<br>still being written.</h2>
+              <p>From a first photograph to a family tradition, make room for the things you never want to forget.</p>
+              <a class="journey-link" href="#story">Discover our craft <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+    </section>
+
+    <section class="field-notes" id="story" aria-labelledby="notes-title">
+      <div class="notes-heading reveal">
+        <div>
+          <p class="notes-kicker"><b>05</b> CRAFT & FINISH</p>
+          <h2 id="notes-title">Thoughtful by design. Personal by nature.</h2>
+        </div>
+        <p>From the grain of the wood to the final wrap, every detail should feel like it belongs to the story inside.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="note-card dark reveal" style="--delay:0">
+          <p class="note-index">NOTE 01 · THE MATERIAL</p>
+          <h3>Let the wood be itself.</h3>
+          <p>Warm grain and a hand-finished surface keep each piece tactile, individual and made to be kept.</p>
+          <svg class="grain-arc" viewBox="0 0 500 190" role="img" aria-label="Fine flowing lines inspired by wood grain">
+            <path d="M18 146 C100 132 121 100 204 116 C288 132 307 57 372 68 C418 76 436 102 478 76"/>
+            <path d="M18 159 C100 145 137 118 209 131 C292 145 323 73 382 82 C430 89 444 116 478 91"/>
+            <circle cx="18" cy="146" r="4"/><circle cx="478" cy="76" r="4"/>
+          </svg>
+          <div class="arc-label"><span>MADE WITH CARE</span><span>MADE TO KEEP</span></div>
+        </article>
+
+        <article class="note-card reveal" style="--delay:1">
+          <p class="note-index">NOTE 02 · THE ENGRAVING</p>
+          <h3>A few words can hold a lot.</h3>
+          <p>Add a name, a date or a small message to make the keepsake unmistakably theirs.</p>
+          <div class="swatches" aria-label="Warm natural wood tones"><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="note-card reveal" style="--delay:2">
+          <p class="note-index">NOTE 03 · THE WRAP</p>
+          <h3>Ready for the moment it’s given.</h3>
+          <p>Thoughtful presentation, wrapped with care and finished with a string.</p>
+          <svg class="engrave-mark" viewBox="0 0 120 64" aria-hidden="true">
+            <rect x="34" y="5" width="52" height="52" rx="26"/><path d="M50 46V18h11c7 0 10 7 4 11 8 3 6 17-3 17H50Zm0-14h11"/>
+          </svg>
+        </article>
+
+        <article class="note-card wide reveal" style="--delay:3">
+          <p class="note-index">NOTE 04 · FOR PHOTOGRAPHERS</p>
+          <h3>Your work deserves a beautiful home.</h3>
+          <p>Presentation boxes bring the printed work into the experience, creating something to open, share and return to.</p>
+          <svg class="keepsake-graphic" viewBox="0 0 220 180" aria-hidden="true">
+            <circle cx="110" cy="90" r="26"/><circle cx="110" cy="90" r="52"/><circle cx="110" cy="90" r="78"/>
+            <path d="M44 68h132v76H44zM44 68l24-24h108l-24 24M72 44v24m76-24v24"/>
+            <circle cx="110" cy="106" r="5"/>
+          </svg>
+        </article>
+      </div>
+
+      <div class="stats-band reveal">
+        <div class="stat">
+          <p class="stat-label">CRAFT</p>
+          <p class="stat-value">Hand-finished</p>
+          <div class="ruler" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="stat">
+          <p class="stat-label">PERSONAL</p>
+          <p class="stat-value">Made for you <span class="weight-dots" aria-hidden="true"><i></i><i></i></span></p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">MATERIAL</p>
+          <p class="stat-value">Natural wood</p>
+          <div class="colour-bar" aria-hidden="true"></div>
+        </div>
+        <div class="stat">
+          <p class="stat-label">GIFTING</p>
+          <p class="stat-value"><em>Ready to give</em></p>
+          <svg class="craft-curve" viewBox="0 0 120 28" aria-hidden="true"><path d="M2 23 C33 22 42 21 55 16 C73 9 77 2 93 4 C104 5 109 10 118 13"/></svg>
+        </div>
+      </div>
+
+      <div class="closing reveal" id="personalise">
+        <p>Give a memory a place to live — and make it unmistakably theirs.</p>
+        <a class="pill-orange" href="https://www.instagram.com/brownombre/" target="_blank" rel="noreferrer">See Brownombre on Instagram <span class="arrow-disc" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <footer class="brand-footer">
+      <a class="footer-wordmark" href="#top" aria-label="Brownombre home">BROWNOMBRE<span>WOOD · MEMORY · MADE PERSONAL</span></a>
+      <p>Objects for photographs.<br>Made for generations.</p>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/brownombre/" target="_blank" rel="noreferrer">Instagram ↗</a>
+        <a href="mailto:hello@brownombre.com">Get in touch ↗</a>
+      </div>
+      <small>© Brownombre · Made with care</small>
+    </footer>
+  </main>
+
+  <script>
+    const REVEAL_AT = 4.3;
+    const FAILSAFE_AT = 9;
+    const hero = document.querySelector(".hero");
+    const replayButton = document.querySelector("#replay");
+    const introStatus = document.querySelector("#intro-status");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const thumbCanvases = [...document.querySelectorAll(".thumb-canvas")];
+    let revealTimer;
+    let failsafeTimer;
+    let revealed = false;
+
+    function drawThumbs() {
+      thumbCanvases.forEach((canvas) => {
+        const image = new Image();
+        image.onload = () => {
+          const [x, y, fraction] = canvas.dataset.crop.split(",").map(Number);
+          const size = Math.min(image.naturalWidth, image.naturalHeight) * fraction;
+          const sx = Math.max(0, Math.min(image.naturalWidth - size, x * image.naturalWidth - size / 2));
+          const sy = Math.max(0, Math.min(image.naturalHeight - size, y * image.naturalHeight - size / 2));
+          const context = canvas.getContext("2d");
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(image, sx, sy, size, size, 0, 0, canvas.width, canvas.height);
+          canvas.classList.add("is-drawn");
+        };
+        image.src = canvas.dataset.src;
+        if (image.complete && image.naturalWidth) image.onload();
+      });
+    }
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(failsafeTimer);
+      hero.classList.remove("is-playing");
+      hero.classList.add("is-revealed");
+      introStatus.textContent = "The Brownombre keepsake box is open.";
+      drawThumbs();
+    }
+
+    function startIntro() {
+      revealed = false;
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(failsafeTimer);
+      hero.classList.remove("is-revealed", "is-playing");
+      thumbCanvases.forEach((canvas) => {
+        canvas.classList.remove("is-drawn");
+        const context = canvas.getContext("2d");
+        context.clearRect(0, 0, canvas.width, canvas.height);
+      });
+      void hero.offsetWidth;
+
+      if (reducedMotion.matches) {
+        hero.classList.add("is-revealed");
+        introStatus.textContent = "The Brownombre keepsake box is open.";
+        drawThumbs();
+        revealed = true;
+        return;
+      }
+
+      hero.classList.add("is-playing");
+      revealTimer = window.setTimeout(reveal, REVEAL_AT * 1000);
+      failsafeTimer = window.setTimeout(reveal, FAILSAFE_AT * 1000);
+    }
+
+    replayButton.addEventListener("click", startIntro);
+
+    const journey = document.querySelector(".journey");
+    const journeyStage = document.querySelector("#journey-stage");
+    const journeyFrame = document.querySelector("#journey-frame");
+    const journeyImage = document.querySelector("#journey-image");
+    const journeyDetailImage = document.querySelector("#journey-detail-image");
+    const journeyCaption = document.querySelector("#journey-caption");
+    const journeyCounter = document.querySelector("#journey-counter");
+    const journeyProgress = document.querySelector("#journey-progress-fill");
+    const journeySteps = [...document.querySelectorAll(".journey-step")];
+    const journeyLinks = [...document.querySelectorAll(".journey-nav a")];
+    let activeChapter = "";
+    let journeyFramePending = false;
+
+    function activateChapter(step) {
+      if (step.dataset.chapter === activeChapter) return;
+      activeChapter = step.dataset.chapter;
+      journeyStage.dataset.chapter = activeChapter;
+      journeyCounter.textContent = `${activeChapter} / 04`;
+      journeyCaption.textContent = step.dataset.caption;
+      journeyProgress.style.transform = `scaleX(${Number(activeChapter) / journeySteps.length})`;
+      journeyFrame.classList.add("is-changing");
+      window.requestAnimationFrame(() => {
+        journeyImage.src = step.dataset.image;
+        journeyDetailImage.src = step.dataset.detail;
+        journeySteps.forEach((item) => item.classList.toggle("is-active", item === step));
+        journeyLinks.forEach((link, index) => {
+          if (index === Number(activeChapter) - 1) link.setAttribute("aria-current", "step");
+          else link.removeAttribute("aria-current");
+        });
+        window.requestAnimationFrame(() => journeyFrame.classList.remove("is-changing"));
+      });
+    }
+
+    const journeyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) activateChapter(entry.target);
+      });
+    }, { rootMargin: "-34% 0px -34% 0px", threshold: .12 });
+
+    journeySteps.forEach((step) => journeyObserver.observe(step));
+
+    function updateJourneyDepth() {
+      if (reducedMotion.matches) {
+        journeyStage.style.setProperty("--scroll-turn", "0deg");
+        journeyFramePending = false;
+        return;
+      }
+      const travel = journey.offsetHeight - window.innerHeight;
+      const progress = travel > 0
+        ? Math.min(1, Math.max(0, -journey.getBoundingClientRect().top / travel))
+        : 0;
+      journeyStage.style.setProperty("--scroll-turn", `${(progress - .5) * 8}deg`);
+      journeyFramePending = false;
+    }
+
+    window.addEventListener("scroll", () => {
+      if (journeyFramePending) return;
+      journeyFramePending = true;
+      window.requestAnimationFrame(updateJourneyDepth);
+    }, { passive: true });
+    window.addEventListener("resize", updateJourneyDepth);
+    updateJourneyDepth();
+
+    const noteObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .18 });
+
+    document.querySelectorAll(".reveal").forEach((element) => noteObserver.observe(element));
+
+    if (reducedMotion.addEventListener) {
+      reducedMotion.addEventListener("change", (event) => {
+        if (event.matches) startIntro();
+        updateJourneyDepth();
+      });
+    }
+
+    startIntro();
+  </script>
+</body>
+</html>
